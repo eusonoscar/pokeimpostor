@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéImpostor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="min-h-screen flex flex-col items-center py-10 px-4">
+    <!-- Header móvil -->
+    <div
+      class="w-full max-w-3xl mb-8 md:hidden flex flex-col items-center gap-4"
+    >
+      <div class="text-center">
+        <h1 class="pixel-font text-yellow-400 text-xl mb-1">PokéImpostor</h1>
+      </div>
+      <div class="flex gap-4">
+        <div
+          class="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-center min-w-[100px]"
+        >
+          <p class="text-gray-500 text-xs mb-1">ROUND</p>
+          <p
+            id="round-display-mobile"
+            class="pixel-font text-yellow-400 text-lg"
+          >
+            0
+          </p>
+        </div>
+        <div
+          class="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-center min-w-[100px]"
+        >
+          <p class="text-gray-500 text-xs mb-1">LIVES</p>
+          <p id="lives-display-mobile" class="pixel-font text-red-400 text-lg">
+            ❤️❤️❤️
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header desktop -->
+    <div
+      class="w-full max-w-3xl hidden md:flex items-center justify-between mb-8"
+    >
+      <div
+        class="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-center min-w-[100px]"
+      >
+        <p class="text-gray-500 text-xs mb-1">ROUND</p>
+        <p id="round-display" class="pixel-font text-yellow-400 text-lg">0</p>
+      </div>
+      <div class="text-center">
+        <h1 class="pixel-font text-yellow-400 text-2xl mb-1">PokéImpostor</h1>
+      </div>
+      <div
+        class="bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-center min-w-[100px]"
+      >
+        <p class="text-gray-500 text-xs mb-1">LIVES</p>
+        <p id="lives-display" class="pixel-font text-red-400 text-lg">❤️❤️❤️</p>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div
+      id="gameover-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-gray-800 border-2 border-red-500 rounded-2xl px-10 py-8 text-center max-w-sm mx-4"
+      >
+        <p class="pixel-font text-red-400 text-lg mb-4">GAME OVER</p>
+        <p class="text-gray-300 text-sm mb-2">You reached round</p>
+        <p
+          id="gameover-rounds"
+          class="pixel-font text-yellow-400 text-4xl mb-6"
+        >
+          0
+        </p>
+        <button
+          id="reset-btn"
+          class="pixel-font text-xs bg-yellow-400 text-gray-900 px-6 py-3 rounded-xl hover:bg-yellow-300 transition-colors"
+        >
+          Play again
+        </button>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="flex flex-col items-center gap-4 py-20">
+      <div class="pokeball-loader"></div>
+      <p class="text-gray-400 text-sm pixel-font">Loading...</p>
+    </div>
+
+    <!-- Game container -->
+    <div id="game" class="hidden w-full max-w-3xl">
+      <div
+        id="result-banner"
+        class="result-banner mb-6 rounded-xl px-6 py-4 text-center"
+      >
+        <p id="result-title" class="pixel-font text-sm mb-1 text-white"></p>
+        <p id="result-subtitle" class="text-sm text-gray-300"></p>
+      </div>
+
+      <div id="pokemon-grid" class="grid-8 mb-8"></div>
+
+      <div class="text-center">
+        <button
+          id="next-btn"
+          class="hidden pixel-font text-sm bg-yellow-400 text-gray-900 px-6 py-3 rounded-xl hover:bg-yellow-300 transition-colors"
+        >
+          Next round →
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

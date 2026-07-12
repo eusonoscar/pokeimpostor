@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap");
+
+body {
+  background: #1a1a2e;
+  font-family: "Inter", sans-serif;
+}
+
+.pixel-font {
+  font-family: "Press Start 2P", monospace;
+}
+
+.pokemon-card {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .pokemon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(255, 203, 5, 0.4);
+  }
+}
+
+.pokemon-card.correct {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.6);
+  animation: pulse-green 0.5s ease;
+}
+
+.pokemon-card.wrong {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.6);
+  animation: shake 0.4s ease;
+}
+
+.pokemon-card.reveal-impostor {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.6);
+}
+
+.pokemon-card.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes pulse-green {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.pokeball-loader {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff1f1f 50%, white 50%);
+  border: 4px solid #333;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+
+.pokeball-loader::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #333;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.grid-8 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .grid-8 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.result-banner {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
