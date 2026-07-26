@@ -1,4 +1,3 @@
-
 // DOM
 const loader = document.getElementById("loader");
 const game = document.getElementById("game");
@@ -16,10 +15,6 @@ const roundMobile = document.getElementById("round-display-mobile");
 
 const livesDesktop = document.getElementById("lives-display");
 const livesMobile = document.getElementById("lives-display-mobile");
-
-const gameOverModal = document.getElementById("gameover-modal");
-const gameOverRounds = document.getElementById("gameover-rounds");
-const resetBtn = document.getElementById("reset-btn");
 
 
 // Loader
@@ -96,35 +91,40 @@ export function disablePokemonCard(id)
     card.classList.add("opacity-40", "grayscale","cursor-default");
 }
 
-
-// Mostrar resultado
 export function showNeutralMessage()
 {
-    resultBanner.className ="result-banner mb-6 rounded-xl px-6 py-4 text-center bg-gray-800 border border-gray-700";
+    resultBanner.className =
+        "result-banner mb-6 rounded-xl px-6 py-4 text-center bg-gray-800 border border-gray-700";
 
     resultTitle.textContent = "Find the impostor";
-	resultSubtitle.textContent = "All Pokémon share one trait... except one.";
+    resultSubtitle.textContent =
+        "All Pokémon share one trait... except one.";
 
+    nextBtn.textContent = "Next round →";
     nextBtn.classList.add("hidden");
 }
 
 export function showSuccess(message)
 {
-    resultBanner.className = "result-banner mb-6 rounded-xl px-6 py-4 text-center bg-green-900 border border-green-500";
+    resultBanner.className =
+        "result-banner mb-6 rounded-xl px-6 py-4 text-center bg-green-900 border border-green-500";
 
-    resultTitle.textContent = "¡Correct!";
+    resultTitle.textContent = "Correct!";
     resultSubtitle.textContent = message;
 
+    nextBtn.textContent = "Next round →";
     nextBtn.classList.remove("hidden");
 }
 
 export function showFailure(message)
 {
-    resultBanner.className = "result-banner mb-6 rounded-xl px-6 py-4 text-center bg-red-900 border border-red-500";
+    resultBanner.className =
+        "result-banner mb-6 rounded-xl px-6 py-4 text-center bg-red-900 border border-red-500";
 
-    resultTitle.textContent = "¡Game Over!";
+    resultTitle.textContent = "Game Over";
     resultSubtitle.textContent = message;
 
+    nextBtn.textContent = "Play again";
     nextBtn.classList.remove("hidden");
 }
 
@@ -164,27 +164,8 @@ export function revealCards(impostorId, selectedId)
     });
 }
 
-
-// Game Over
-export function showGameOver(round)
-{
-    gameOverRounds.textContent = round;
-    gameOverModal.classList.remove("hidden");
-}
-
-export function hideGameOver()
-{
-    gameOverModal.classList.add("hidden");
-}
-
-
 // Eventos
 export function onNext(callback)
 {
     nextBtn.onclick = callback;
-}
-
-export function onReset(callback)
-{
-    resetBtn.onclick = callback;
 }

@@ -14,10 +14,7 @@ import
     revealCards,
     disableSelection,
     disablePokemonCard,
-    showGameOver,
-    hideGameOver,
     onNext,
-    onReset
 } from "./ui.js";
 
 let allPokemon = [];
@@ -39,7 +36,6 @@ async function init()
     updateRound(round);
 
     onNext(nextRound);
-    onReset(resetGame);
 
     await startRound();
 }
@@ -70,6 +66,7 @@ function handlePokemonClick(pokemon)
         disableSelection();
         revealCards(currentRound.impostor.id, pokemon.id);
         showSuccess(`${pokemon.name} was the impostor - ${currentRound.rule.message(currentRound.value)}`);
+		onNext(nextRound);
     }
 
     else
@@ -82,8 +79,8 @@ function handlePokemonClick(pokemon)
         {
             disableSelection();
             revealCards(currentRound.impostor.id, pokemon.id);
-            showFailure(`The impostor was ${currentRound.impostor.name} - ${currentRound.rule.message(currentRound.value)}`);
-            showGameOver(round);
+			showFailure(`The impostor was ${currentRound.impostor.name} - ${currentRound.rule.message(currentRound.value)}`);
+			onNext(resetGame);
         }
 
         else
@@ -108,8 +105,6 @@ async function nextRound()
 // Reiniciar
 function resetGame()
 {
-    hideGameOver();
-
     round = 1;
     lives = 3;
 
@@ -117,6 +112,8 @@ function resetGame()
     updateLives(lives);
 
     showNeutralMessage();
+
+	onNext(nextRound);
 
     startRound();
 }
